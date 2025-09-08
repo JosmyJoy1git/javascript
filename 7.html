@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Filter Even Numbers</title>
+</head>
+<body>
+  <h2>Even Numbers from Array</h2>
+
+  <button onclick="showEvenNumbers()">Show Even Numbers</button>
+
+  <p>Original array: <span id="original"></span></p>
+  <p>Even numbers: <span id="evenNumbers"></span></p>
+
+  <script>
+    const numbers = [1, 2, 3, 4, 5, 6];
+
+    function showEvenNumbers() {
+      // Show original array
+      document.getElementById('original').textContent = numbers.join(', ');
+
+      // Use filter to get even numbers
+      const evenNumbers = numbers.filter(num => num % 2 === 0);
+
+      // Display even numbers
+      document.getElementById('evenNumbers').textContent = evenNumbers.join(', ');
+    }
+  </script>
+</body>
+</html>

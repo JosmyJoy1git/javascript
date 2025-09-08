@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sum Array</title>
+</head>
+<body>
+  <h2>Sum an Array of Numbers</h2>
+  <p>Enter numbers separated by commas (e.g. 1, 2, 3, 4):</p>
+  <input type="text" id="numberInput" placeholder="Enter numbers here" />
+  <button onclick="calculateSum()">Calculate Sum</button>
+  <p id="result"></p>
+
+  <script>
+    function calculateSum() {
+      const input = document.getElementById('numberInput').value;
+      // Split input by commas, trim spaces, and convert to numbers
+      const numbers = input.split(',')
+                           .map(num => num.trim())
+                           .filter(num => num !== '') // remove empty entries
+                           .map(Number);
+
+      // Check for invalid inputs (NaN)
+      if (numbers.some(isNaN)) {
+        document.getElementById('result').textContent = 'Please enter valid numbers separated by commas.';
+        return;
+      }
+
+      // Calculate sum
+      const sum = numbers.reduce((acc, curr) => acc + curr, 0);
+
+      // Display result
+      document.getElementById('result').textContent = `Sum: ${sum}`;
+    }
+  </script>
+</body>
+</html>
+
+

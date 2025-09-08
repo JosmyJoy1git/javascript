@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Merge Arrays from User Input</title>
+</head>
+<body>
+  <h2>Merge Two Arrays</h2>
+
+  <label>Enter first array (comma-separated numbers):</label><br>
+  <input type="text" id="array1" placeholder="e.g. 1, 2, 3"><br><br>
+
+  <label>Enter second array (comma-separated numbers):</label><br>
+  <input type="text" id="array2" placeholder="e.g. 4, 5, 6"><br><br>
+
+  <button onclick="mergeArrays()">Merge Arrays</button>
+
+  <h3>Merged Array:</h3>
+  <div id="result"></div>
+
+  <script>
+    function mergeArrays() {
+      // Get values from inputs
+      const input1 = document.getElementById('array1').value;
+      const input2 = document.getElementById('array2').value;
+
+      // Convert string inputs to arrays of numbers
+      const arr1 = input1.split(',').map(item => item.trim()).filter(Boolean).map(Number);
+      const arr2 = input2.split(',').map(item => item.trim()).filter(Boolean).map(Number);
+
+      // Merge using spread operator
+      const merged = [...arr1, ...arr2];
+
+      // Display the result
+      document.getElementById('result').textContent = JSON.stringify(merged);
+    }
+  </script>
+</body>
+</html>
+

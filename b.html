@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Find Largest Number</title>
+</head>
+<body>
+  <h2>Find the Largest Number in an Array</h2>
+  <p>Enter numbers separated by commas (e.g. 4, 8, 15, 16, 23, 42):</p>
+  <input type="text" id="numberInput" placeholder="Enter numbers here" />
+  <button onclick="findLargest()">Find Largest</button>
+  <p id="result"></p>
+
+  <script>
+    function findLargest() {
+      const input = document.getElementById('numberInput').value;
+      const numbers = input.split(',')
+                           .map(num => num.trim())
+                           .filter(num => num !== '')
+                           .map(Number);
+
+      if (numbers.some(isNaN)) {
+        document.getElementById('result').textContent = 'Please enter valid numbers separated by commas.';
+        return;
+      }
+
+      if (numbers.length === 0) {
+        document.getElementById('result').textContent = 'Please enter at least one number.';
+        return;
+      }
+
+      const largest = Math.max(...numbers);
+
+      document.getElementById('result').textContent = `Largest number: ${largest}`;
+    }
+  </script>
+</body>
+</html>
